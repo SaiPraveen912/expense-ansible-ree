@@ -2,6 +2,8 @@
   become: yes
   hosts: backend
   vars:
+    login_host: db.daws-78s.shop
+    login_password: ExpenseApp@1
   tasks:
   - name: disable default nodejs
     ansible.builtin.command: dnf module disable nodejs -y
@@ -44,3 +46,18 @@
     ansible.builtin.copy:
       src: backend.service
       dest: /etc/systemd/system/backend.service
+
+  - name: Install python mysql dependencies
+    ansible.builtin.pip:
+      name:
+      - PyMySQL # to connect MYSQL DB from ansible
+      - cryptography # To use passwords in command line
+      executable: pip3.9 # pip3.11 if ansible python version is 3.11
+  
+  - name: import data into MySQL
+    community.mysql.mysql_db: # we need to give login credentials
+      login_user: root
+      login_password: "{{ mysql_root_password }}"
+      login_host: "{{ login_host }}"
+      target: /app/schema/backend.sql
+      state: dump
