@@ -15,6 +15,13 @@
       state: started
       enabled: yes
 
+  - name: Install python mysql dependencies
+    ansible.builtin.pip:
+      name:
+      - PyMySQL
+      - cryptography # To use passwords in command line
+      executable: pip3.9 # pip3.11 if ansible python version is 3.11
+
   # check if password is already setup or not
   - name: check DB connection 
     community.mysql.mysql_info:
