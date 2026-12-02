@@ -57,7 +57,7 @@
   - name: import data into MySQL
     community.mysql.mysql_db: # we need to give login credentials
       login_user: root
-      login_password: "{{ mysql_root_password }}"
+      login_password: "{{ login_password }}"
       login_host: "{{ login_host }}"
       target: /app/schema/backend.sql
       state: dump
