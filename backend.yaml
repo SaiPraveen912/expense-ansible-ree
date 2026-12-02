@@ -31,5 +31,6 @@
 
   - name: unzip backend code
     ansible.builtin.unarchive:
-      src: /tmp/backend.zip
+      src: /tmp/backend.zip # by default checks in ansible server it tries to unzip the file which is in ansible server to the ansible remote server we have an option --> remote_src: yes
       dest: /app
+      remote_src: yes # No need to check file in ansible installed main server you just need to do it in backend remote server where backend.zip is already present
