@@ -3,10 +3,10 @@
   become: yes
   vars:
     login_host: db.daws-78s.shop
-  vars_prompt: # To be more secure
+  vars_prompt:
   - name: mysql_root_password
     prompt: please enter MySQL root password
-    private: no # To be visible while entering
+    private: no
   tasks:
   - name: Install MySQL Server
     ansible.builtin.dnf:
@@ -19,30 +19,27 @@
       state: started
       enabled: yes
 
-  - name: Install python mysql dependencies
+  - name: install python mysql dependencies
     ansible.builtin.pip:
       name:
       - PyMySQL
-      - cryptography # To use passwords in command line
-      executable: pip3.9 # pip3.11 if ansible python version is 3.11
+      - cryptography
+      executable: pip3.9 # pip3.11 if python version is 3.11
 
-  # check if password is already setup or not
-  - name: check DB connection 
+  # check password is already setup or not
+  - name: check DB connection
     community.mysql.mysql_info:
       login_user: root
       login_password: "{{ mysql_root_password }}"
       login_host: "{{ login_host }}"
       filter: version
     ignore_errors: yes
-    register: mysql_connection_output # run a command and get output data into the variable mysql_connection_output
+    register: mysql_connection_output
 
   - name: print output
     ansible.builtin.debug:
-      msg: "Output: {{mysql_connection_output}}"
+      msg: "Output: {{mysql_connection_output}} "
 
   - name: setup root password
     ansible.builtin.command: "mysql_secure_installation --set-root-pass {{ mysql_root_password }}"
-    when: mysql_connection_output.failed is true 
-    # dont give {{ }} in when condition
-    # dont give capital T in true
-    # Above check DB connection is registerd into variable mysql_connection_output and when it is failed this should run
+    when: mysql_connection_output.failed is true # don't give {{ }} in when condition
