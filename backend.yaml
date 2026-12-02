@@ -39,3 +39,8 @@
     ansible.builtin.command: npm install # we need to run this in /app directory because package.json located inside /app directory
     args:
       chdir: /app # what we are saying --> Before running the command goto /app directory and then run the command npm install
+
+  - name: copy backend service
+    ansible.builtin.copy:
+      src: backend.service
+      dest: /etc/systemd/system/backend.service
